@@ -4,171 +4,207 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dos años más | LYNX</title>
+<title>Una carta que nunca terminé | LYNX</title>
 
 <style>
 * {
     box-sizing: border-box;
 }
 
+:root {
+    --fondo: #070b14;
+    --panel: #101a2b;
+    --azul: #55aaff;
+    --texto: #e8edf7;
+    --suave: #9eabc0;
+}
+
 body {
     margin: 0;
     min-height: 100vh;
-    background: #080b12;
-    color: #e8edf5;
-    font-family: Arial, sans-serif;
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--texto);
+    background:
+        radial-gradient(circle at 20% 10%, #172d4b 0%, transparent 35%),
+        radial-gradient(circle at 80% 80%, #10223b 0%, transparent 35%),
+        var(--fondo);
     overflow-x: hidden;
 }
 
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background:
-        radial-gradient(ellipse at top, #18243b 0%, transparent 65%),
-        linear-gradient(180deg, #080b12, #101522);
-    z-index: -2;
-}
+/* ESTRELLAS */
 
 .stars {
     position: fixed;
     inset: 0;
-    background-image:
-        radial-gradient(1px 1px at 20% 30%, #ffffff80, transparent),
-        radial-gradient(1px 1px at 70% 60%, #ffffff60, transparent),
-        radial-gradient(2px 2px at 45% 80%, #ffffff50, transparent),
-        radial-gradient(1px 1px at 85% 20%, #ffffff70, transparent);
-    background-size: 200px 200px;
-    opacity: .5;
+    pointer-events: none;
     z-index: -1;
+    background-image:
+        radial-gradient(2px 2px at 20px 30px, #ffffff99, transparent),
+        radial-gradient(1px 1px at 90px 80px, #ffffff88, transparent),
+        radial-gradient(2px 2px at 150px 140px, #ffffff77, transparent),
+        radial-gradient(1px 1px at 220px 40px, #ffffff99, transparent);
+    background-size: 260px 200px;
+    animation: estrellas 18s linear infinite;
+}
+
+@keyframes estrellas {
+    from { transform: translateY(0); }
+    to { transform: translateY(200px); }
 }
 
 header {
     text-align: center;
-    padding: 35px 15px 10px;
+    padding: 65px 20px 35px;
 }
 
-.logo {
-    color: #7f9fc9;
-    letter-spacing: 5px;
-    font-size: 12px;
+.etiqueta {
+    color: var(--azul);
+    letter-spacing: 4px;
+    font-size: 11px;
+    text-transform: uppercase;
 }
 
 h1 {
-    font-size: clamp(30px, 8vw, 52px);
-    margin: 20px 0 10px;
-    font-weight: 300;
-    letter-spacing: 2px;
+    font-size: clamp(32px, 7vw, 58px);
+    margin: 18px 0;
+    font-weight: normal;
 }
 
-.subtitle {
-    color: #8995a9;
-    font-size: 14px;
+.subtitulo {
+    color: var(--suave);
+    font-size: 15px;
+    line-height: 1.7;
 }
 
 main {
-    max-width: 650px;
+    width: min(850px, 92%);
     margin: auto;
-    padding: 20px;
+    padding-bottom: 60px;
 }
 
 .panel {
-    background: #111827bb;
-    border: 1px solid #293449;
+    background: #101a2bdc;
+    border: 1px solid #29415e;
     border-radius: 18px;
-    padding: 25px 18px;
-    margin: 20px 0;
-    text-align: center;
-    box-shadow: 0 15px 50px #0005;
+    padding: 28px;
+    margin: 25px 0;
+    box-shadow: 0 10px 40px #0005;
+    backdrop-filter: blur(8px);
 }
 
 .panel h2 {
-    font-size: 14px;
-    color: #9aabc5;
+    color: var(--azul);
+    font-size: 22px;
     font-weight: normal;
-    letter-spacing: 2px;
+    margin-top: 0;
 }
 
-.counter {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin: 25px 0;
+.panel p {
+    color: #d4ddec;
+    font-size: 16px;
+    line-height: 1.9;
 }
 
-.time {
-    min-width: 65px;
+.contador {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 25px;
 }
 
-.time strong {
+.tiempo {
+    background: #080f1c;
+    border: 1px solid #263d5b;
+    border-radius: 12px;
+    padding: 18px 5px;
+    text-align: center;
+}
+
+.numero {
     display: block;
-    font-size: clamp(25px, 7vw, 38px);
-    font-weight: 300;
-    color: #dce8ff;
+    font-family: Arial, sans-serif;
+    font-size: clamp(24px, 6vw, 38px);
+    color: var(--azul);
+    font-weight: bold;
 }
 
-.time span {
-    font-size: 10px;
-    color: #7f8ba0;
+.unidad {
+    color: var(--suave);
+    font-size: 11px;
+    text-transform: uppercase;
     letter-spacing: 1px;
 }
 
-.note {
-    font-size: 12px;
-    color: #748198;
-    line-height: 1.7;
+.carta {
+    white-space: normal;
+    line-height: 2;
+}
+
+.firma {
+    margin-top: 30px;
+    color: var(--azul);
+    font-style: italic;
+    text-align: right;
+}
+
+.cita {
+    text-align: center;
+    font-size: 21px !important;
+    color: #9dccff !important;
+    font-style: italic;
+    padding: 15px;
+}
+
+.botones {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
 }
 
 button {
-    background: #18253a;
-    color: #dce8ff;
-    border: 1px solid #405575;
-    border-radius: 30px;
-    padding: 13px 22px;
-    font-size: 14px;
-    margin: 8px 4px;
+    border: 1px solid #438bd0;
+    background: #142c48;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 10px;
     cursor: pointer;
+    font-size: 14px;
+    transition: .2s;
 }
 
-button:active {
-    transform: scale(.97);
-}
-
-.story {
-    min-height: 260px;
-    text-align: left;
-    line-height: 2;
-    font-size: 16px;
-    color: #cbd5e5;
-    white-space: pre-line;
-}
-
-.story-title {
-    text-align: center;
-    color: #8198bb;
-    letter-spacing: 3px;
-    font-size: 12px;
-    margin-bottom: 25px;
-}
-
-.quote {
-    text-align: center;
-    font-size: 22px;
-    line-height: 1.7;
-    color: #dce8ff;
-    padding: 30px 10px;
-    font-weight: 300;
+button:hover {
+    background: #24517e;
+    transform: translateY(-2px);
 }
 
 footer {
     text-align: center;
-    padding: 30px 15px 45px;
-    color: #536078;
+    padding: 30px 15px;
+    color: #65758d;
+    font-family: Arial, sans-serif;
     font-size: 11px;
     letter-spacing: 2px;
 }
 
+@media(max-width: 500px) {
+    .panel {
+        padding: 20px;
+    }
+
+    .contador {
+        gap: 6px;
+    }
+
+    .tiempo {
+        padding: 14px 3px;
+    }
+
+    .unidad {
+        font-size: 9px;
+    }
+}
 </style>
 </head>
 
@@ -177,238 +213,219 @@ footer {
 <div class="stars"></div>
 
 <header>
-    <div class="logo">LYNX PRESENTA</div>
-    <h1>Dos años más</h1>
-    <div class="subtitle">
-        Una carta al tiempo, y a las personas que más adoro.
-    </div>
+    <div class="etiqueta">PROYECTO LYNX · ARCHIVO PERSONAL</div>
+    <h1>Una carta que nunca terminé</h1>
+    <p class="subtitulo">
+        Algunas etapas terminan, pero hay recuerdos<br>
+        que encuentran la manera de quedarse.
+    </p>
 </header>
 
 <main>
 
 <section class="panel">
-    <h2>TIEMPO RESTANTE</h2>
+    <h2>El tiempo que todavía nos queda</h2>
 
-    <div class="counter">
+    <p>
+        No sé exactamente cómo será el último día,
+        pero sé que algún día llegará. Mientras tanto,
+        todavía tenemos momentos por vivir.
+    </p>
 
-        <div class="time">
-            <strong id="days">730</strong>
-            <span>DÍAS</span>
+    <div class="contador">
+        <div class="tiempo">
+            <span class="numero" id="dias">0</span>
+            <span class="unidad">Días</span>
         </div>
-
-        <div class="time">
-            <strong id="hours">00</strong>
-            <span>HORAS</span>
+        <div class="tiempo">
+            <span class="numero" id="horas">0</span>
+            <span class="unidad">Horas</span>
         </div>
-
-        <div class="time">
-            <strong id="minutes">00</strong>
-            <span>MINUTOS</span>
+        <div class="tiempo">
+            <span class="numero" id="minutos">0</span>
+            <span class="unidad">Minutos</span>
         </div>
-
-        <div class="time">
-            <strong id="seconds">00</strong>
-            <span>SEGUNDOS</span>
+        <div class="tiempo">
+            <span class="numero" id="segundos">0</span>
+            <span class="unidad">Segundos</span>
         </div>
-
     </div>
 
-    <p class="note">
-        Dos años restantes, o hasta que termine
-        el último ciclo escolar.<br>
-        Fecha provisional. El tiempo sigue avanzando.
+    <p style="text-align:center;color:#8295ad;font-size:12px;">
+        Fecha provisional de cierre: 23 de noviembre de 2028
     </p>
 </section>
 
 <section class="panel">
+    <h2>La carta</h2>
 
-    <div class="story-title">
-        UNA CARTA QUE NUNCA TERMINÉ
+    <div class="carta" id="textoCarta">
+        <p>Queridas amigas:</p>
+
+        <p>
+            No sé muy bien cómo empezar esta carta.
+            Tal vez porque hay cosas que son difíciles
+            de escribir, especialmente cuando sabes que
+            el tiempo sigue avanzando.
+        </p>
+
+        <p>
+            Hemos compartido momentos que quizá para
+            otras personas no significan demasiado,
+            pero que para mí tienen un valor enorme.
+            Las risas, las conversaciones, las ocurrencias
+            y todas esas pequeñas cosas que terminaron
+            convirtiéndose en recuerdos.
+        </p>
+
+        <p>
+            A veces pienso en que algún día cada quien
+            tomará su propio camino. Puede que ya no
+            coincidamos todos los días, que cambien
+            nuestras rutinas y que las cosas no vuelvan
+            a ser exactamente como ahora.
+        </p>
+
+        <p>
+            Pero no quiero pasar el tiempo pensando
+            solamente en el final. Todavía estamos aquí.
+            Todavía podemos crear recuerdos, tomar
+            fotografías, reírnos de cualquier tontería
+            y disfrutar lo que nos queda.
+        </p>
+
+        <p>
+            Si algún día vuelvo a leer estas palabras,
+            quiero recordar que esta etapa existió.
+            Que hubo personas que hicieron especiales
+            mis días y que tuve la oportunidad de
+            compartir una parte de mi vida con ellas.
+        </p>
+
+        <p>
+            No sé qué nos espera después de la secundaria,
+            pero espero que, aunque nuestros caminos
+            cambien, podamos recordar todo esto con cariño.
+        </p>
+
+        <p>
+            Esta carta todavía no está terminada.
+            Quizá porque nuestra historia tampoco lo está.
+        </p>
+
+        <div class="firma">
+            — LYNX
+        </div>
     </div>
 
-    <div class="story" id="story">
-A veces me pregunto...
-
-¿Realmente soy un buen amigo?
-
-He dado la cara por ellas, las he defendido
-y he permanecido a su lado.
-
-Y ahora, cuando miro hacia el futuro,
-solo puedo pensar en una cosa...
-
-Nos quedan dos años.
-
-Dos años antes de que la vida nos lleve
-por caminos diferentes.
-
-No quiero que el tiempo se detenga para siempre.
-
-Solo quisiera tener un poco más de tiempo
-con las personas que más adoro.
+    <div class="botones">
+        <button onclick="escucharCarta()">▶ Escuchar carta</button>
+        <button onclick="detenerCarta()">■ Detener narración</button>
     </div>
-
-    <button onclick="narrar()">▶ Escuchar narración</button>
-    <button onclick="detener()">■ Detener</button>
-
 </section>
 
 <section class="panel">
+    <h2>Lo que quedará</h2>
 
-    <div class="story-title">LO QUE QUEDARÁ</div>
-
-    <div class="story">
-Y cuando llegue el día en que nuestros caminos
-se separen, quizás lo último que me quede
-de ellas sean las fotografías que nos tomamos
-juntos en la primaria y la secundaria.
-
-Fotos de momentos que parecían cualquier día,
-pero que después se convertirán en recuerdos
-que daría todo por volver a vivir.
-
-Tal vez ya no podamos compartir el mismo salón,
-ni caminar juntos por los pasillos,
-ni vernos todos los días.
-
-Pero cada fotografía guardará una parte
-de lo que fuimos.
-
-Y aunque el tiempo nos lleve por caminos
-diferentes, siempre podré mirar esas imágenes
-y recordar que, durante una parte de mi vida,
-tuve a mi lado a las dos personas
-que más adoraba en este mundo.
-    </div>
-
-</section>
-
-<div class="quote">
-    Todavía nos quedan recuerdos por crear.
-</div>
-
-<section class="panel">
-
-    <div class="story-title">
-        ANTES DE QUE EL RELOJ LLEGUE A CERO
-    </div>
-
-    <p class="story" style="text-align:center">
-No sé qué pasará después,
-ni si seguiremos viéndonos todos los días.
-
-Pero mientras el reloj siga avanzando,
-quiero aprovechar cada momento.
-
-Porque algún día, cuando mire hacia atrás,
-no quiero recordar solamente cuánto tiempo
-nos quedaba...
-
-Quiero recordar todo lo que vivimos
-mientras todavía estábamos juntos.
+    <p>
+        Cuando esta etapa termine, probablemente quedarán
+        fotografías, conversaciones guardadas y recuerdos
+        de todos esos días que parecían normales mientras
+        los estábamos viviendo.
     </p>
 
+    <p>
+        Tal vez algún día miremos esas fotografías y nos
+        preguntemos cómo pasó tan rápido el tiempo.
+        Pero al menos podremos decir que estuvimos ahí.
+    </p>
+
+    <p class="cita">
+        «Todavía nos quedan recuerdos por crear».
+    </p>
+</section>
+
+<section class="panel">
+    <h2>Antes de que el reloj llegue a cero</h2>
+
+    <p>
+        No quiero que esta página sea solamente una cuenta
+        regresiva hacia una despedida. Quiero que también
+        sea un recordatorio de que todavía hay tiempo.
+    </p>
+
+    <p>
+        Tiempo para convivir, para reír, para tomar fotos
+        y para disfrutar los días que después extrañaremos.
+    </p>
+
+    <p>
+        El reloj seguirá avanzando, pero eso no significa
+        que debamos dejar de vivir el presente.
+    </p>
 </section>
 
 </main>
 
 <footer>
-    © 2026 LYNX / TODOS LOS DERECHOS RESERVADOS
-    <br><br>
-    UN GRAN PROYECTO
+    LYNX NETWORK © 2026 · UNA CARTA QUE NUNCA TERMINÉ
 </footer>
 
 <script>
-
-// =====================================
-// CONTADOR PERMANENTE DE DOS AÑOS
-// =====================================
-
-const CLAVE = "lynx_dos_anios_inicio";
-
-let fechaGuardada = localStorage.getItem(CLAVE);
-
-if (!fechaGuardada) {
-    fechaGuardada = new Date().toISOString();
-    localStorage.setItem(CLAVE, fechaGuardada);
-}
-
-const inicio = new Date(fechaGuardada);
-const final = new Date(inicio);
-
-final.setFullYear(final.getFullYear() + 2);
+// FECHA FIJA: NO SE REINICIA AL ACTUALIZAR
+const FECHA_FINAL = new Date("2028-11-23T23:59:59-06:00").getTime();
 
 function actualizarContador() {
+    const ahora = Date.now();
+    let diferencia = FECHA_FINAL - ahora;
 
-    const ahora = new Date();
-    let restante = final - ahora;
-
-    if (restante <= 0) {
-
-        document.getElementById("days").textContent = "0";
-        document.getElementById("hours").textContent = "00";
-        document.getElementById("minutes").textContent = "00";
-        document.getElementById("seconds").textContent = "00";
-
+    if (diferencia <= 0) {
+        document.getElementById("dias").textContent = "0";
+        document.getElementById("horas").textContent = "0";
+        document.getElementById("minutos").textContent = "0";
+        document.getElementById("segundos").textContent = "0";
         return;
     }
 
-    const dias = Math.floor(restante / 86400000);
-    restante %= 86400000;
+    const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+    const horas = Math.floor((diferencia / (1000 * 60 * 60)) % 24);
+    const minutos = Math.floor((diferencia / (1000 * 60)) % 60);
+    const segundos = Math.floor((diferencia / 1000) % 60);
 
-    const horas = Math.floor(restante / 3600000);
-    restante %= 3600000;
-
-    const minutos = Math.floor(restante / 60000);
-    const segundos = Math.floor((restante % 60000) / 1000);
-
-    document.getElementById("days").textContent = dias;
-
-    document.getElementById("hours").textContent =
-        String(horas).padStart(2, "0");
-
-    document.getElementById("minutes").textContent =
-        String(minutos).padStart(2, "0");
-
-    document.getElementById("seconds").textContent =
-        String(segundos).padStart(2, "0");
+    document.getElementById("dias").textContent = dias;
+    document.getElementById("horas").textContent = horas;
+    document.getElementById("minutos").textContent = minutos;
+    document.getElementById("segundos").textContent = segundos;
 }
 
 actualizarContador();
 setInterval(actualizarContador, 1000);
 
-
-// =====================================
 // NARRACIÓN
-// =====================================
-
-function narrar() {
-
+function escucharCarta() {
     if (!("speechSynthesis" in window)) {
-        alert("Tu navegador no permite narración por voz.");
+        alert("Tu navegador no admite narración de voz.");
         return;
     }
 
-    speechSynthesis.cancel();
+    detenerCarta();
 
-    const texto = document.getElementById("story").innerText;
-
+    const texto = document.getElementById("textoCarta").innerText;
     const voz = new SpeechSynthesisUtterance(texto);
 
     voz.lang = "es-MX";
-    voz.rate = 0.85;
-    voz.pitch = 0.9;
+    voz.rate = 0.9;
+    voz.pitch = 1;
+    voz.volume = 1;
 
-    speechSynthesis.speak(voz);
+    window.speechSynthesis.speak(voz);
 }
 
-function detener() {
-
+function detenerCarta() {
     if ("speechSynthesis" in window) {
-        speechSynthesis.cancel();
+        window.speechSynthesis.cancel();
     }
 }
-
 </script>
 
 </body>
